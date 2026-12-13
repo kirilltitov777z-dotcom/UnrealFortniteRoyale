@@ -1,0 +1,20 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "4.27",
+  "Category": "Games",
+  "Description": "eco - top-down mobile battle royale with a Fortnite-style menu",
+  "Modules": [
+    {
+      "Name": "FortniteRoyale",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "AdditionalDependencies": [ "Engine", "UMG" ]
+    }
+  ],
+  "Plugins": [
+    { "Name": "UMG", "Enabled": true },
+    { "Name": "Slate", "Enabled": true },
+    { "Name": "SlateCore", "Enabled": true }
+  ],
+  "TargetPlatforms": [ "Android", "Windows" ]
+}
