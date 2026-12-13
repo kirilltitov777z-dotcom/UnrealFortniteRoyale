@@ -1,0 +1,41 @@
+name: Build eco APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check engine path
+        env:
+          UE_ROOT: ${{ vars.UE_ROOT }}
+        run: |
+          if [ -z "$UE_ROOT" ]; then
+            echo "Set repository variable UE_ROOT to the UE 4.27 install folder."
+            exit 1
+          fi
+          echo "Using engine at: $UE_ROOT"
+
+      - name: Build and cook Android
+        env:
+          UE_ROOT: ${{ vars.UE_ROOT }}
+        run: |
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$PWD/FortniteRoyale.uproject" \
+            -platform=Android \
+            -clientconfig=Development \
+            -build -cook -stage -pak -archive \
+            -archivedirectory="$PWD/build" \
+            -utf8output
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: eco-apk
+          path: build/**/*.apk
+          if-no-files-found: error
